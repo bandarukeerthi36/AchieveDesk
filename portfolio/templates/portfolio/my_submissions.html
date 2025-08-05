@@ -1,0 +1,114 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}My Submissions{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <h1 class="text-4xl font-bold text-center text-blue-800 mb-10">📁 My Submissions</h1>
+
+  <!-- Projects -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-semibold text-blue-700 mb-6 flex items-center">💡 Projects</h2>
+    {% if projects %}
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for item in projects %}
+        <div class="bg-white border shadow-sm hover:shadow-xl transition rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-1">{{ item.title }}</h3>
+            <p class="text-sm text-gray-500 mb-2">Tech: {{ item.technologies }}</p>
+            <p class="text-sm text-blue-600 mb-2 truncate">GitHub: <a href="{{ item.github_link }}" target="_blank" class="hover:underline">{{ item.github_link }}</a></p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {% if item.file %}
+              <a href="{{ item.file.url }}" target="_blank" class="bg-green-600 text-white px-4 py-1.5 rounded-full hover:bg-green-700 text-sm font-medium">View</a>
+              <a href="{{ item.file.url }}" download class="bg-blue-600 text-white px-4 py-1.5 rounded-full hover:bg-blue-700 text-sm font-medium">Download</a>
+            {% endif %}
+            <a href="https://wa.me/?text={{ request.build_absolute_uri|slice:':-1' }}portfolio/{{ item.student.roll_number }}/" target="_blank" class="bg-teal-600 text-white px-4 py-1.5 rounded-full hover:bg-teal-700 text-sm font-medium">Share</a>
+          </div>
+
+          <div class="mt-4">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full
+              {% if item.is_verified %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+              {% if item.is_verified %}✔ Verified{% else %}⏳ Pending{% endif %}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500 italic">No projects uploaded yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Certificates -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-semibold text-green-700 mb-6 flex items-center">📜 Certificates</h2>
+    {% if certificates %}
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for item in certificates %}
+        <div class="bg-white border shadow-sm hover:shadow-xl transition rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-1">{{ item.title }}</h3>
+            <p class="text-sm text-gray-500 mb-2">Issuer: {{ item.issuer }}</p>
+            <p class="text-sm text-gray-500 mb-2">Category: {{ item.category }}</p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {% if item.upload %}
+              <a href="{{ item.upload.url }}" target="_blank" class="bg-green-600 text-white px-4 py-1.5 rounded-full hover:bg-green-700 text-sm font-medium">View</a>
+              <a href="{{ item.upload.url }}" download class="bg-blue-600 text-white px-4 py-1.5 rounded-full hover:bg-blue-700 text-sm font-medium">Download</a>
+            {% endif %}
+            <a href="https://wa.me/?text={{ request.build_absolute_uri|slice:':-1' }}portfolio/{{ item.student.roll_number }}/" target="_blank" class="bg-teal-600 text-white px-4 py-1.5 rounded-full hover:bg-teal-700 text-sm font-medium">Share</a>
+          </div>
+
+          <div class="mt-4">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full
+              {% if item.is_verified %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+              {% if item.is_verified %}✔ Verified{% else %}⏳ Pending{% endif %}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500 italic">No certificates uploaded yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Internships -->
+  <section class="mb-10">
+    <h2 class="text-2xl font-semibold text-yellow-700 mb-6 flex items-center">🏢 Internships</h2>
+    {% if internships %}
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for item in internships %}
+        <div class="bg-white border shadow-sm hover:shadow-xl transition rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-1">{{ item.role }}</h3>
+            <p class="text-sm text-gray-500 mb-2">Company: {{ item.company }}</p>
+            <p class="text-sm text-gray-500 mb-2">Duration: {{ item.start_date }} to {{ item.end_date }}</p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {% if item.certificate %}
+              <a href="{{ item.certificate.url }}" target="_blank" class="bg-green-600 text-white px-4 py-1.5 rounded-full hover:bg-green-700 text-sm font-medium">View</a>
+              <a href="{{ item.certificate.url }}" download class="bg-blue-600 text-white px-4 py-1.5 rounded-full hover:bg-blue-700 text-sm font-medium">Download</a>
+            {% endif %}
+            <a href="https://wa.me/?text={{ request.build_absolute_uri|slice:':-1' }}portfolio/{{ item.student.roll_number }}/" target="_blank" class="bg-teal-600 text-white px-4 py-1.5 rounded-full hover:bg-teal-700 text-sm font-medium">Share</a>
+          </div>
+
+          <div class="mt-4">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full
+              {% if item.is_verified %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+              {% if item.is_verified %}✔ Verified{% else %}⏳ Pending{% endif %}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500 italic">No internships uploaded yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

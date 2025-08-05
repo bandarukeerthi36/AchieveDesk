@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Verify Submissions{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <h1 class="text-3xl font-bold text-blue-800 mb-6">Verify Submissions - {{ request.user.faculty.department }}</h1>
+
+  <!-- Projects -->
+  <h2 class="text-xl font-semibold text-gray-700 mt-8 mb-4">Pending Projects</h2>
+  {% if projects %}
+    <div class="grid grid-cols-1 gap-4">
+      {% for project in projects %}
+        <div class="bg-white p-4 rounded shadow border">
+          <p><strong>Title:</strong> {{ project.title }}</p>
+          <p><strong>Student:</strong> {{ project.student.name }} | {{ project.student.roll_number }}</p>
+          <div class="mt-2 flex gap-3">
+            <a href="{% url 'verify_project' project.id %}" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">Verify</a>
+            <a href="{% url 'reject_project' project.id %}" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">Reject</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500">No pending projects.</p>
+  {% endif %}
+
+  <!-- Certificates -->
+  <h2 class="text-xl font-semibold text-gray-700 mt-10 mb-4">Pending Certificates</h2>
+  {% if certificates %}
+    <div class="grid grid-cols-1 gap-4">
+      {% for certificate in certificates %}
+        <div class="bg-white p-4 rounded shadow border">
+          <p><strong>Title:</strong> {{ certificate.title }}</p>
+          <p><strong>Student:</strong> {{ certificate.student.name }} | {{ certificate.student.roll_number }}</p>
+          <div class="mt-2 flex gap-3">
+            <a href="{% url 'verify_certificate' certificate.id %}" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">Verify</a>
+            <a href="{% url 'reject_certificate' certificate.id %}" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">Reject</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500">No pending certificates.</p>
+  {% endif %}
+
+  <!-- Internships -->
+  <h2 class="text-xl font-semibold text-gray-700 mt-10 mb-4">Pending Internships</h2>
+  {% if internships %}
+    <div class="grid grid-cols-1 gap-4">
+      {% for internship in internships %}
+        <div class="bg-white p-4 rounded shadow border">
+          <p><strong>Title:</strong> {{ internship.title }}</p>
+          <p><strong>Student:</strong> {{ internship.student.name }} | {{ internship.student.roll_number }}</p>
+          <div class="mt-2 flex gap-3">
+            <a href="{% url 'verify_internship' internship.id %}" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">Verify</a>
+            <a href="{% url 'reject_internship' internship.id %}" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">Reject</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500">No pending internships.</p>
+  {% endif %}
+</div>
+{% endblock %}

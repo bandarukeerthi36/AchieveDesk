@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AchieveDesk | {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md py-4 px-8 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="{% url 'home' %}" class="text-xl font-bold text-blue-800 hover:text-blue-600 transition">
+      AchieveDesk
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="flex items-center gap-6">
+      {% if user.is_authenticated %}
+        <span class="text-gray-700 font-medium">Hi, {{ user.username }}</span>
+
+        {% if user.student %}
+          <a href="{% url 'dashboard' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            Dashboard
+          </a>
+          <a href="{% url 'my_submissions' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            My Submissions
+          </a>
+        {% elif user.faculty %}
+          <a href="{% url 'faculty_dashboard' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            Faculty Dashboard
+          </a>
+          <a href="{% url 'verify_submissions' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            Verify Submissions
+          </a>
+          <a href="{% url 'export_csv' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            Export CSV
+          </a>
+          <a href="{% url 'export_pdf' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition duration-200">
+            Export PDF
+          </a>
+        {% endif %}
+
+        <a href="{% url 'logout' %}" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">
+          Logout
+        </a>
+      {% else %}
+        <a href="{% url 'custom_login' %}" class="text-blue-800 font-semibold hover:text-blue-600 transition">
+          Login
+        </a>
+        <a href="{% url 'register' %}" class="ml-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+          Register
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="p-6 md:p-10">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-gray-500 text-sm">
+    &copy; {{ year }} AchieveDesk • Built with ❤️ by SRIT
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto">
+  <h1 class="text-3xl font-bold text-blue-800 mb-6">Faculty Dashboard - {{ department }}</h1>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Total Students</p>
+      <p class="text-3xl font-bold text-blue-700">{{ students_count }}</p>
+    </div>
+    <div class="bg-green-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Verified Projects</p>
+      <p class="text-3xl font-bold text-green-700">{{ verified_projects_count }}</p>
+    </div>
+    <div class="bg-red-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Pending Projects</p>
+      <p class="text-3xl font-bold text-red-700">{{ pending_projects_count }}</p>
+    </div>
+    <div class="bg-green-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Verified Certificates</p>
+      <p class="text-3xl font-bold text-green-700">{{ verified_certificates_count }}</p>
+    </div>
+    <div class="bg-red-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Pending Certificates</p>
+      <p class="text-3xl font-bold text-red-700">{{ pending_certificates_count }}</p>
+    </div>
+    <div class="bg-green-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Verified Internships</p>
+      <p class="text-3xl font-bold text-green-700">{{ verified_internships_count }}</p>
+    </div>
+    <div class="bg-red-100 p-6 rounded-lg shadow text-center">
+      <p class="text-lg font-semibold text-gray-600">Pending Internships</p>
+      <p class="text-3xl font-bold text-red-700">{{ pending_internships_count }}</p>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex gap-4 mb-10">
+    <a href="{% url 'verify_submissions' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Verify Submissions</a>
+    <a href="{% url 'export_csv' %}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Export CSV</a>
+    <a href="{% url 'export_pdf' %}" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Export PDF</a>
+  </div>
+</div>
+{% endblock %}

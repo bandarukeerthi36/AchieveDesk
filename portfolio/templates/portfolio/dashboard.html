@@ -1,0 +1,60 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto mt-6">
+  <!-- Welcome Header -->
+  <div class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="text-2xl font-bold text-blue-700">Welcome, {{ user.username }} 👋</h2>
+    <p class="text-gray-600">Here’s your activity overview and shortcuts to manage your portfolio.</p>
+  </div>
+
+  <!-- Statistics Overview -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+  <!-- Projects -->
+  <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded shadow hover:shadow-xl transition duration-300">
+    <h3 class="text-lg font-semibold text-blue-700">Projects Uploaded</h3>
+    <p class="text-2xl text-blue-900 font-bold mt-1">{{ verified_projects }}/{{ projects_count }}</p>
+  </div>
+
+  <!-- Certificates -->
+  <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded shadow hover:shadow-xl transition duration-300">
+    <h3 class="text-lg font-semibold text-green-700">Certificates Verified</h3>
+    <p class="text-2xl text-green-900 font-bold mt-1">{{ verified_certificates }}/{{ certificates_count }}</p>
+  </div>
+
+  <!-- Internships -->
+  <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded shadow hover:shadow-xl transition duration-300">
+    <h3 class="text-lg font-semibold text-yellow-700">Internships Verified</h3>
+    <p class="text-2xl text-yellow-900 font-bold mt-1">{{ verified_internships }}/{{ internships_count }}</p>
+  </div>
+</div>
+
+
+  <!-- Upload Shortcuts -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <a href="{% url 'upload_project' %}" class="bg-white p-6 rounded-xl border shadow hover:shadow-2xl hover:border-blue-600 transition duration-300 block">
+      <h4 class="text-xl font-semibold text-blue-700 mb-2">➕ Upload Project</h4>
+      <p class="text-gray-600">Add your personal or academic projects with GitHub links and descriptions.</p>
+    </a>
+
+    <a href="{% url 'upload_certificate' %}" class="bg-white p-6 rounded-xl border shadow hover:shadow-2xl hover:border-green-600 transition duration-300 block">
+      <h4 class="text-xl font-semibold text-green-700 mb-2">🏆 Upload Certificate</h4>
+      <p class="text-gray-600">Upload your hackathon, workshop, or course certificates.</p>
+    </a>
+
+    <a href="{% url 'upload_internship' %}" class="bg-white p-6 rounded-xl border shadow hover:shadow-2xl hover:border-yellow-600 transition duration-300 block">
+      <h4 class="text-xl font-semibold text-yellow-700 mb-2">💼 Add Internship</h4>
+      <p class="text-gray-600">Track your internship experiences and upload completion certificates.</p>
+    </a>
+  </div>
+
+  <!-- My Submissions Shortcut -->
+  <div class="text-center mt-8">
+    <a href="{% url 'my_submissions' %}" class="inline-block bg-purple-600 text-white text-lg font-medium px-6 py-3 rounded-xl hover:bg-purple-700 transition">
+      📁 View All My Submissions
+    </a>
+  </div>
+</div>
+
+{% endblock %}

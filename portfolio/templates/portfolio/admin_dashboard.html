@@ -1,0 +1,76 @@
+{% extends 'portfolio/base.html' %}
+{% block content %}
+
+<h2>📋 Admin Verification Dashboard</h2>
+<p>Below are the unverified submissions from <strong>{{ department }}</strong> department.</p>
+
+<!-- 🎯 PROJECTS -->
+<section style="margin-top: 30px;">
+    <h3>🎯 Projects</h3>
+    {% if projects %}
+        <ul>
+        {% for p in projects %}
+            <li style="margin-bottom: 10px;">
+                <strong>{{ p.title }}</strong> — {{ p.tech_stack }}<br>
+                👤 {{ p.user.username }} | 🎓 Roll No: {{ p.user.profile.roll_number }} | 🏢 Dept: {{ p.user.profile.department }}<br>
+                {% if p.github_link %}
+                    🔗 <a href="{{ p.github_link }}" target="_blank">GitHub</a>
+                {% endif %}
+                {% if p.file %}
+                    | 📎 <a href="{{ p.file.url }}" target="_blank">View File</a>
+                {% endif %}
+                | ✅ <a href="{% url 'verify_item' 'project' p.id %}">Verify</a>
+                | ❌ <a href="{% url 'reject_item' 'project' p.id %}">Reject</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No unverified projects in your department.</p>
+    {% endif %}
+</section>
+
+<!-- 📜 CERTIFICATES -->
+<section style="margin-top: 30px;">
+    <h3>📜 Certificates</h3>
+    {% if certificates %}
+        <ul>
+        {% for cert in certificates %}
+            <li style="margin-bottom: 10px;">
+                <strong>{{ cert.title }}</strong> — {{ cert.category }} by {{ cert.issuer }}<br>
+                👤 {{ cert.user.username }} | 🎓 Roll No: {{ cert.user.profile.roll_number }} | 🏢 Dept: {{ cert.user.profile.department }}<br>
+                {% if cert.file %}
+                    📎 <a href="{{ cert.file.url }}" target="_blank">View Certificate</a>
+                {% endif %}
+                | ✅ <a href="{% url 'verify_item' 'certificate' cert.id %}">Verify</a>
+                | ❌ <a href="{% url 'reject_item' 'certificate' cert.id %}">Reject</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No unverified certificates in your department.</p>
+    {% endif %}
+</section>
+
+<!-- 🏢 INTERNSHIPS -->
+<section style="margin-top: 30px;">
+    <h3>🏢 Internships</h3>
+    {% if internships %}
+        <ul>
+        {% for i in internships %}
+            <li style="margin-bottom: 10px;">
+                <strong>{{ i.title }}</strong> at {{ i.company }} for {{ i.duration }}<br>
+                👤 {{ i.user.username }} | 🎓 Roll No: {{ i.user.profile.roll_number }} | 🏢 Dept: {{ i.user.profile.department }}<br>
+                {% if i.file %}
+                    📎 <a href="{{ i.file.url }}" target="_blank">View Proof</a>
+                {% endif %}
+                | ✅ <a href="{% url 'verify_item' 'internship' i.id %}">Verify</a>
+                | ❌ <a href="{% url 'reject_item' 'internship' i.id %}">Reject</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No unverified internships in your department.</p>
+    {% endif %}
+</section>
+<a href="{% url 'export_verified_data' %}" class="btn">📤 Export Verified Submissions (CSV)</a>
+{% endblock %}

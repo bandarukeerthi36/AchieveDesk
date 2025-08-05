@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Verify Submissions{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6 text-blue-800">Verify Student Submissions</h1>
+
+{% if students %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {% for student in students %}
+      <div class="bg-white shadow-lg rounded-lg p-6">
+        <h2 class="text-lg font-semibold">{{ student.name }} ({{ student.roll_number }})</h2>
+        <p class="text-sm text-gray-600 mb-2">Branch: {{ student.branch }}</p>
+
+        <div>
+          <h3 class="text-md font-bold mt-4 mb-2">Projects</h3>
+          {% for project in student.project_set.all %}
+            <div class="bg-gray-50 p-3 rounded mb-2">
+              <p class="text-sm font-semibold">{{ project.title }}</p>
+              <p class="text-xs text-gray-600">Verified: {{ project.is_verified }}</p>
+              <div class="mt-1 flex gap-4 text-sm">
+                <a href="{% url 'verify_project' project.id %}" class="text-green-700 hover:underline">Verify</a>
+                <a href="{% url 'reject_project' project.id %}" class="text-red-600 hover:underline">Reject</a>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-sm text-gray-500">No projects submitted.</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <h3 class="text-md font-bold mt-4 mb-2">Certificates</h3>
+          {% for cert in student.certificate_set.all %}
+            <div class="bg-gray-50 p-3 rounded mb-2">
+              <p class="text-sm font-semibold">{{ cert.title }}</p>
+              <p class="text-xs text-gray-600">Verified: {{ cert.is_verified }}</p>
+              <div class="mt-1 flex gap-4 text-sm">
+                <a href="{% url 'verify_certificate' cert.id %}" class="text-green-700 hover:underline">Verify</a>
+                <a href="{% url 'reject_certificate' cert.id %}" class="text-red-600 hover:underline">Reject</a>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-sm text-gray-500">No certificates submitted.</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <h3 class="text-md font-bold mt-4 mb-2">Internships</h3>
+          {% for intern in student.internship_set.all %}
+            <div class="bg-gray-50 p-3 rounded mb-2">
+              <p class="text-sm font-semibold">{{ intern.title }}</p>
+              <p class="text-xs text-gray-600">Verified: {{ intern.is_verified }}</p>
+              <div class="mt-1 flex gap-4 text-sm">
+                <a href="{% url 'verify_internship' intern.id %}" class="text-green-700 hover:underline">Verify</a>
+                <a href="{% url 'reject_internship' intern.id %}" class="text-red-600 hover:underline">Reject</a>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-sm text-gray-500">No internships submitted.</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-gray-600 text-center mt-10">No students found for your department.</p>
+{% endif %}
+{% endblock %}
